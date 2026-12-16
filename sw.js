@@ -1,4 +1,6 @@
-const CACHE_NAME = 'courier-start-v1';
+const APP_SCOPE = self.registration.scope;
+const CACHE_NAME = 'courier-jobs-v2-' + APP_SCOPE;
+const CACHE_PATTERN = /^courier-jobs-v\d+-/;
 const APP_SHELL = [
   './',
   './index.html',
@@ -17,21 +19,19 @@ const APP_SHELL = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL))
+    .then(() => self.skipWaiting())
   );
-  self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(
-        keys
-          .filter((key) => key !== CACHE_NAME)
-          .map((key) => caches.delete(key))
-      )
-    )
-  );
-  self.clients.claim();
+  event.waitUntil((async () => {
+    for (const key of await caches.keys()) {
+      if (key !== CACHE_NAME && CACHE_PATTERN.test(key) && key.replace(CACHE_PATTERN, '') === APP_SCOPE) {
+        await caches.delete(key);
+      }
+    }
+    await self.clients.claim();
+  })());
 });
 
 self.addEventListener('fetch', (event) => {
@@ -39,41 +39,30 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
 
   const url = new URL(request.url);
-  if (url.origin !== self.location.origin) return;
+  if (!url.href.startsWith(APP_SCOPE)) return;
 
-  const isFreshData =
-    request.mode === 'navigate' ||
-    url.pathname.endsWith('/') ||
-    url.pathname.endsWith('/index.html') ||
-    url.pathname.endsWith('/partners.json');
+  const networkFirst = request.mode === 'navigate' || url.pathname.endsWith('/') ||
+    url.pathname.endsWith('/index.html') || url.pathname.endsWith('/partners.json');
 
-  if (isFreshData) {
-    event.respondWith(
-      fetch(request)
-        .then((response) => {
-          if (response.ok) {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
-          }
-          return response;
-        })
-        .catch(() =>
-          caches.match(request).then((cached) => cached || caches.match('./index.html'))
-        )
-    );
-    return;
-  }
-
-  event.respondWith(
-    caches.match(request).then((cached) => {
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    if (!networkFirst) {
+      const match = await cache.match(request);
+      if (match) return match;
+    }
+    try {
+      const response = await fetch(request);
+      if (response.ok && response.type === 'basic') {
+        await cache.put(request, response.clone()).catch(() => {});
+      }
+      return response;
+    } catch {
+      const cached = await cache.match(request);
       if (cached) return cached;
-      return fetch(request).then((response) => {
-        if (response.ok) {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
-        }
-        return response;
-      });
-    })
-  );
+      if (request.mode === 'navigate') {
+        return (await cache.match(new URL('index.html', APP_SCOPE).href)) || Response.error();
+      }
+      return Response.error();
+    }
+  })());
 });

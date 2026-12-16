@@ -63,8 +63,6 @@
     calcMonthly: document.getElementById('calc-monthly'),
     calcApplyBtn: document.getElementById('calc-apply-btn'),
     pwaModal: document.getElementById('pwa-modal'),
-    placeholderModal: document.getElementById('placeholder-modal'),
-    placeholderPartnerName: document.getElementById('placeholder-partner-name'),
     nativeInstallWrap: document.getElementById('native-install-wrap'),
     nativeInstallBtn: document.getElementById('native-install-btn')
   };
@@ -123,20 +121,18 @@
     }
   }
 
-  function buildReferralUrl(partner) {
-    const raw = String(partner.referralUrl || '').trim();
-    if (!raw || raw === '#') return '#';
-
-    let parsed;
+  function externalUrl(value) {
     try {
-      parsed = new URL(raw);
+      const url = new URL(value);
+      return ['https:', 'http:'].includes(url.protocol) && !url.username && !url.password ? url : null;
     } catch {
-      return raw;
+      return null;
     }
+  }
 
-    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
-      return '#';
-    }
+  function buildReferralUrl(partner) {
+    const parsed = externalUrl(partner.referralUrl);
+    if (!parsed) return null;
 
     const utm = state.site.utm || {};
     if (utm.enabled && partner.allowUtm !== false && utm.params) {
@@ -151,6 +147,17 @@
     }
 
     return parsed.toString();
+  }
+
+  function renderPartnerCta(partner, compact = false) {
+    const referral = buildReferralUrl(partner);
+    const url = referral || externalUrl(partner.officialUrl)?.href;
+    if (!url) return '<span class="cta-unavailable">Ссылка пока недоступна</span>';
+    const label = referral ? 'Откликнуться' : 'На сайт сервиса';
+    const css = compact ? 'btn btn-secondary btn-sm' : 'btn card-cta';
+    const arrow = compact ? '' : '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    const goal = referral ? ' data-goal-id="' + escapeHtml(partner.goalId || ('click_' + partner.id)) + '"' : '';
+    return '<a href="' + escapeHtml(url) + '" class="' + css + '" data-partner-cta="true" data-partner-id="' + escapeHtml(partner.id) + '"' + goal + ' target="_blank" rel="noopener noreferrer"><span>' + label + '</span>' + arrow + '</a>';
   }
 
   function hydrateSiteMeta() {
@@ -169,14 +176,13 @@
       }
     }
 
-    const tgUrl = site.telegramUrl || 'https://t.me/your_telegram';
-    const tgHandle = site.telegramHandle || '@your_telegram';
-    document.querySelectorAll('[data-telegram-link="true"]').forEach((link) => {
-      link.setAttribute('href', tgUrl);
-    });
-    document.querySelectorAll('[data-telegram-handle="true"]').forEach((node) => {
-      node.textContent = tgHandle;
-    });
+    const tgUrl = externalUrl(site.telegramUrl);
+    const tgHandle = tgUrl?.pathname.match(/^\/([A-Za-z0-9_]{5,32})\/?$/)?.[1];
+    if (tgUrl?.protocol === 'https:' && tgUrl.hostname === 't.me' && tgHandle && tgHandle.toLowerCase() !== 'your_telegram') {
+      document.querySelectorAll('[data-telegram-link="true"]').forEach((link) => link.setAttribute('href', tgUrl.href));
+      document.querySelectorAll('[data-telegram-handle="true"]').forEach((node) => { node.textContent = '@' + tgHandle; });
+      document.querySelectorAll('[data-telegram-entry]').forEach((node) => { node.hidden = false; });
+    }
 
     if (Array.isArray(site.cities) && els.cityFilter) {
       els.cityFilter.innerHTML = site.cities
@@ -262,8 +268,6 @@
 
     els.partnersGrid.innerHTML = list
       .map((partner) => {
-        const url = buildReferralUrl(partner);
-        const isPlaceholder = url === '#';
         const transportTags = (partner.transport || [])
           .map((key) => `<span class="tag">${escapeHtml(TRANSPORT_LABELS[key] || key)}</span>`)
           .join('');
@@ -305,21 +309,7 @@
               <strong>Требования:</strong> ${escapeHtml(partner.requirements)}
             </div>
 
-            <a
-              href="${escapeHtml(url)}"
-              class="btn card-cta"
-              data-partner-cta="true"
-              data-partner-id="${escapeHtml(partner.id)}"
-              data-partner-name="${escapeHtml(partner.name)}"
-              data-goal-id="${escapeHtml(partner.goalId || `click_${partner.id}`)}"
-              data-placeholder="${isPlaceholder ? 'true' : 'false'}"
-              ${isPlaceholder ? '' : 'target="_blank" rel="noopener noreferrer"'}
-            >
-              <span>Откликнуться</span>
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </a>
+            ${renderPartnerCta(partner)}
           </article>
         `;
       })
@@ -331,8 +321,6 @@
 
     els.compareTbody.innerHTML = state.partners
       .map((partner) => {
-        const url = buildReferralUrl(partner);
-        const isPlaceholder = url === '#';
         const transportText = (partner.transport || [])
           .map((key) => TRANSPORT_LABELS[key] || key)
           .join(', ');
@@ -351,18 +339,7 @@
             <td>${escapeHtml(transportText)}</td>
             <td>${escapeHtml(partner.medBook || 'По условиям')}</td>
             <td>
-              <a
-                href="${escapeHtml(url)}"
-                class="btn btn-secondary btn-sm"
-                data-partner-cta="true"
-                data-partner-id="${escapeHtml(partner.id)}"
-                data-partner-name="${escapeHtml(partner.name)}"
-                data-goal-id="${escapeHtml(partner.goalId || `click_${partner.id}`)}"
-                data-placeholder="${isPlaceholder ? 'true' : 'false'}"
-                ${isPlaceholder ? '' : 'target="_blank" rel="noopener noreferrer"'}
-              >
-                Откликнуться
-              </a>
+              ${renderPartnerCta(partner, true)}
             </td>
           </tr>
         `;
@@ -499,20 +476,9 @@
       const cta = e.target.closest('[data-partner-cta="true"]');
       if (cta) {
         const partnerId = cta.dataset.partnerId;
-        const partnerName = cta.dataset.partnerName;
         const goalId = cta.dataset.goalId;
-        const isPlaceholder = cta.dataset.placeholder === 'true';
-
-        trackGoal(goalId, { partner: partnerId });
+        if (goalId) trackGoal(goalId, { partner: partnerId });
         trackGoal('click_any_partner', { partner: partnerId });
-
-        if (isPlaceholder) {
-          e.preventDefault();
-          if (els.placeholderPartnerName) {
-            els.placeholderPartnerName.textContent = partnerName || 'Сервис';
-          }
-          openModal(els.placeholderModal);
-        }
         return;
       }
 
@@ -528,7 +494,7 @@
       }
     });
 
-    [els.pwaModal, els.placeholderModal].forEach((dialog) => {
+    [els.pwaModal].forEach((dialog) => {
       if (!dialog) return;
       dialog.addEventListener('click', (e) => {
         if (e.target === dialog) closeModal(dialog);

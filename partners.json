@@ -15,8 +15,8 @@
       "Ростов-на-Дону",
       "Другой город"
     ],
-    "telegramHandle": "@your_telegram",
-    "telegramUrl": "https://t.me/your_telegram",
+    "telegramHandle": "",
+    "telegramUrl": "",
     "yandexMetrikaId": "",
     "lastUpdated": "2026-12-11",
     "utm": {
@@ -53,6 +53,7 @@
         "Быстрая регистрация через статус самозанятого"
       ],
       "requirements": "18+, гражданство РФ или ЕАЭС, самозанятость (НПД), медкнижка, смартфон на Android/iOS.",
+      "officialUrl": "https://couriers.magnit.ru/",
       "referralUrl": "#",
       "allowUtm": true,
       "goalId": "click_magnit",
@@ -83,6 +84,7 @@
         "Автоуплата налога НПД прямо в приложении Яндекс Про"
       ],
       "requirements": "18+, паспорт РФ/ЕАЭС (или документы с разрешением на работу), самозанятость или партнёр, медкнижка.",
+      "officialUrl": "https://eda.yandex.ru/partner/rabota",
       "referralUrl": "#",
       "allowUtm": true,
       "goalId": "click_yandex_eda",
@@ -113,6 +115,7 @@
         "Стабильный поток заказов из федеральных торговых сетей"
       ],
       "requirements": "Строго 18+, паспорт РФ или ЕАЭС, ИНН, СНИЛС, самозанятость, медкнижка (помогают оформить).",
+      "officialUrl": "https://kuper.ru/rabota",
       "referralUrl": "#",
       "allowUtm": true,
       "goalId": "click_kuper",
@@ -143,6 +146,7 @@
         "Комфортная зона отдыха на складе между доставками"
       ],
       "requirements": "18+ (в отдельных регионах с 16 лет с согласия родителей), самозанятость/партнёр, медкнижка, смартфон.",
+      "officialUrl": "https://samokat.ru/",
       "referralUrl": "#",
       "allowUtm": true,
       "goalId": "click_samokat",
@@ -173,6 +177,7 @@
         "Повышенные тарифы на электровелосипедах и в вечерние часы"
       ],
       "requirements": "18+, паспорт РФ/ЕАЭС, статус самозанятого, медкнижка, смартфон с Яндекс Про.",
+      "officialUrl": "https://lavka.yandex.ru/about/stat_kuryerom",
       "referralUrl": "#",
       "allowUtm": true,
       "goalId": "click_yandex_lavka",
@@ -203,6 +208,7 @@
         "Понятная маршрутизация и загрузка на одном складе"
       ],
       "requirements": "18+, самозанятость или ИП, для авто — права категории B, для Ozon Fresh — медкнижка.",
+      "officialUrl": "https://job.ozon.ru/courier/",
       "referralUrl": "#",
       "allowUtm": true,
       "goalId": "click_ozon",
@@ -233,6 +239,7 @@
         "Огромная сеть пунктов выдачи по всей стране"
       ],
       "requirements": "18+, паспорт РФ, статус самозанятого, смартфон с приложением WB Курьер.",
+      "officialUrl": "https://courier.wb.ru/",
       "referralUrl": "#",
       "allowUtm": true,
       "goalId": "click_wildberries",
@@ -263,6 +270,7 @@
         "Дружелюбная аудитория и частые чаевые от постоянных покупателей"
       ],
       "requirements": "18+, гражданство РФ/ЕАЭС, самозанятость или ИП, медкнижка, смартфон.",
+      "officialUrl": "https://vkusvill.ru/job/courier/",
       "referralUrl": "#",
       "allowUtm": true,
       "goalId": "click_vkusvill",
@@ -293,6 +301,7 @@
         "Широкая география по всей России, включая небольшие города"
       ],
       "requirements": "18+, паспорт РФ/ЕАЭС, самозанятость или оформление через партнёра, медкнижка.",
+      "officialUrl": "https://rabota.x5.ru/dostavka",
       "referralUrl": "#",
       "allowUtm": true,
       "goalId": "click_x5",
@@ -323,6 +332,7 @@
         "Повышенные тарифы на авто, включая тариф «Курьер» и «Грузовой»"
       ],
       "requirements": "18+, паспорт РФ/ЕАЭС, самозанятость или партнёрский парк, для авто — права категории B.",
+      "officialUrl": "https://dostavka.yandex.ru/for-courier/",
       "referralUrl": "#",
       "allowUtm": true,
       "goalId": "click_yandex_delivery",
@@ -353,6 +363,7 @@
         "Ежедневный вывод средств на банковскую карту"
       ],
       "requirements": "18+, паспорт РФ, статус самозанятого, смартфон с приложением Dostavista.",
+      "officialUrl": "https://dostavista.ru/couriers",
       "referralUrl": "#",
       "allowUtm": true,
       "goalId": "click_dostavista",

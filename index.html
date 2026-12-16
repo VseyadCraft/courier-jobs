@@ -42,6 +42,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="./styles.css" />
+  <style>[data-telegram-entry][hidden] { display: none !important; }</style>
 </head>
 <body>
   <div class="ambient-bg" aria-hidden="true"></div>
@@ -67,7 +68,7 @@
         <a href="#calculator">Калькулятор</a>
         <a href="#compare">Сравнение</a>
         <a href="#faq">FAQ</a>
-        <a href="#help">Помощь</a>
+        <a href="#help" data-telegram-entry hidden>Помощь</a>
       </nav>
 
       <div class="header-actions">
@@ -137,7 +138,7 @@
             <span class="section-eyebrow">Каталог предложений</span>
             <h2 class="section-title">Подберите сервис под ваши условия</h2>
           </div>
-          <p class="section-desc">Фильтруйте по транспорту, графику и городу — все ссылки открываются напрямую на анкету партнёра.</p>
+          <p class="section-desc">Фильтруйте по транспорту, графику и городу. Если ссылки на анкету нет, можно перейти на сайт сервиса.</p>
         </div>
 
         <div class="filters-panel glass-panel reveal" aria-label="Фильтры вакансий">
@@ -282,7 +283,7 @@
           <article class="step-card glass-panel reveal">
             <div class="step-num">01</div>
             <h3>Выберите сервис</h3>
-            <p>Сравните ставки, бонусы и график в каталоге. Нажмите «Откликнуться» — откроется официальная анкета регистрации партнёра.</p>
+            <p>Сравните ставки, бонусы и график в каталоге. Перейдите по ссылке на анкету или найдите вакансии на сайте сервиса.</p>
           </article>
 
           <article class="step-card glass-panel reveal">
@@ -393,7 +394,7 @@
     </section>
 
     <!-- Telegram Help Block -->
-    <section id="help" class="section">
+    <section id="help" class="section" data-telegram-entry hidden>
       <div class="container">
         <div class="help-banner glass-panel reveal">
           <div class="help-content">
@@ -404,11 +405,11 @@
             </p>
           </div>
           <div class="help-action">
-            <a href="https://t.me/your_telegram" target="_blank" rel="noopener noreferrer" class="btn btn-telegram btn-lg" data-telegram-link="true">
+            <a target="_blank" rel="noopener noreferrer" class="btn btn-telegram btn-lg" data-telegram-link="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M21.9 4.6c.3-1.2-.9-2.2-2-1.7L2.6 9.8c-1.2.5-1.1 2.2.1 2.6l4.4 1.4 1.7 5.3c.3.9 1.5 1.1 2.1.4l2.5-2.7 4.7 3.5c.9.7 2.2.2 2.4-.9l1.4-14.8zM9.2 13.6l7.9-5-5.9 6.3-.3 2.9-1.2-3.7-3.4-1.1 2.9.6z"/>
               </svg>
-              <span>Написать в Telegram <span data-telegram-handle="true">@your_telegram</span></span>
+              <span>Написать в Telegram <span data-telegram-handle="true"></span></span>
             </a>
           </div>
         </div>
@@ -443,7 +444,7 @@
   <!-- Sticky Mobile CTA Bar -->
   <div class="mobile-sticky-bar" aria-label="Быстрые действия">
     <a href="#catalog" class="btn btn-primary btn-sm sticky-btn-main">Выбрать сервис</a>
-    <a href="https://t.me/your_telegram" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm sticky-btn-tg" data-telegram-link="true">Telegram</a>
+    <a target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm sticky-btn-tg" data-telegram-link="true" data-telegram-entry hidden>Telegram</a>
   </div>
 
   <!-- Modal 1: Safari / PWA Install Guide -->
@@ -477,28 +478,6 @@
           <span>На рабочем столе появится иконка <b>КурьерСтарт</b>.</span>
         </li>
       </ol>
-    </div>
-  </dialog>
-
-  <!-- Modal 2: Placeholder Referral Link Notice -->
-  <dialog id="placeholder-modal" class="app-modal" aria-labelledby="placeholder-modal-title">
-    <div class="modal-surface glass-panel">
-      <div class="modal-head">
-        <h3 id="placeholder-modal-title">Ссылка на анкету ещё не добавлена</h3>
-        <button type="button" class="modal-close" data-close-modal="placeholder-modal" aria-label="Закрыть">✕</button>
-      </div>
-      <p class="modal-lead">
-        Для партнёра <strong id="placeholder-partner-name">Сервис</strong> сейчас установлена заглушка <code>#</code>.
-      </p>
-      <p class="modal-sub">
-        Владелец сайта может вставить рабочую реферальную ссылку в файле <code>partners.json</code> в поле <code>referralUrl</code>. Соискатель также может запросить актуальную ссылку напрямую в Telegram.
-      </p>
-      <div class="modal-actions">
-        <a href="https://t.me/your_telegram" target="_blank" rel="noopener noreferrer" class="btn btn-telegram btn-block" data-telegram-link="true">
-          Написать в Telegram <span data-telegram-handle="true">@your_telegram</span>
-        </a>
-        <button type="button" class="btn btn-secondary btn-block" data-close-modal="placeholder-modal">Понятно</button>
-      </div>
     </div>
   </dialog>
 
