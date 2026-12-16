@@ -1,14 +1,14 @@
 {
   "name": "КурьерСтарт — Работа курьером",
   "short_name": "КурьерСтарт",
-  "description": "Подборка сервисов доставки для работы курьером с бонусом до 40 000 ₽",
+  "description": "Сравните сервисы доставки и выберите подходящий формат работы курьером.",
   "lang": "ru",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#09090b",
-  "theme_color": "#09090b",
+  "background_color": "#f5f7ff",
+  "theme_color": "#f5f7ff",
   "icons": [
     {
       "src": "./icons/icon-192.png",

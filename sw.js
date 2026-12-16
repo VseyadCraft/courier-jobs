@@ -1,11 +1,11 @@
 const APP_SCOPE = self.registration.scope;
-const CACHE_NAME = 'courier-jobs-v2-' + APP_SCOPE;
+const CACHE_NAME = 'courier-jobs-v3-' + APP_SCOPE;
 const CACHE_PATTERN = /^courier-jobs-v\d+-/;
 const APP_SHELL = [
   './',
   './index.html',
-  './styles.css',
-  './app.js',
+  './styles.css?v=3',
+  './app.js?v=3',
   './partners.json',
   './manifest.json',
   './icons/icon.svg',

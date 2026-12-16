@@ -19,12 +19,6 @@
     ip: 'ИП'
   };
 
-  const CALC_RATES = {
-    foot: 480,
-    bike: 660,
-    auto: 980
-  };
-
   const state = {
     site: {},
     partners: [],
@@ -33,7 +27,7 @@
       schedule: 'all',
       city: 'Вся Россия',
       sort: 'featured',
-      selfEmployedOnly: false
+      parcelOnly: false
     },
     calc: {
       transport: 'bike',
@@ -49,12 +43,13 @@
     brandTagline: document.getElementById('brand-tagline'),
     cityFilter: document.getElementById('city-filter'),
     sortSelect: document.getElementById('sort-select'),
-    selfEmployedToggle: document.getElementById('self-employed-toggle'),
+    parcelToggle: document.getElementById('parcel-toggle'),
     resultsCount: document.getElementById('results-count'),
     resetFilters: document.getElementById('reset-filters'),
     partnersGrid: document.getElementById('partners-grid'),
     compareTbody: document.getElementById('compare-tbody'),
     lastUpdated: document.getElementById('last-updated'),
+    calcRate: document.getElementById('calc-rate'),
     calcHours: document.getElementById('calc-hours'),
     calcDays: document.getElementById('calc-days'),
     calcHoursVal: document.getElementById('calc-hours-val'),
@@ -157,7 +152,7 @@
     const css = compact ? 'btn btn-secondary btn-sm' : 'btn card-cta';
     const arrow = compact ? '' : '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     const goal = referral ? ' data-goal-id="' + escapeHtml(partner.goalId || ('click_' + partner.id)) + '"' : '';
-    return '<a href="' + escapeHtml(url) + '" class="' + css + '" data-partner-cta="true" data-partner-id="' + escapeHtml(partner.id) + '"' + goal + ' target="_blank" rel="noopener noreferrer"><span>' + label + '</span>' + arrow + '</a>';
+    return '<a href="' + escapeHtml(url) + '" class="' + css + '" data-partner-cta="true" data-partner-id="' + escapeHtml(partner.id) + '"' + goal + ' aria-label="' + escapeHtml(label + ': ' + partner.name) + '" target="_blank" rel="noopener noreferrer"><span>' + label + '</span>' + arrow + '</a>';
   }
 
   function hydrateSiteMeta() {
@@ -199,12 +194,12 @@
   }
 
   function getFilteredPartners() {
-    const { transport, schedule, city, sort, selfEmployedOnly } = state.filters;
+    const { transport, schedule, city, sort, parcelOnly } = state.filters;
 
     const list = state.partners.filter((partner) => {
       if (transport !== 'all' && !(partner.transport || []).includes(transport)) return false;
       if (schedule !== 'all' && !(partner.schedule || []).includes(schedule)) return false;
-      if (selfEmployedOnly && !(partner.employment || []).includes('self_employed')) return false;
+      if (parcelOnly && partner.parcelDelivery !== true) return false;
       if (city && city !== 'Вся Россия') {
         const cities = partner.cities || [];
         if (!cities.includes(city) && !cities.includes('Вся Россия')) return false;
@@ -215,14 +210,12 @@
     const indexById = new Map(state.partners.map((p, idx) => [p.id, idx]));
 
     list.sort((a, b) => {
-      if (sort === 'income_desc') {
-        return (b.dailyIncomeMax || 0) - (a.dailyIncomeMax || 0);
-      }
+      if (sort === 'name_asc') return a.name.localeCompare(b.name, 'ru');
       if (sort === 'daily_first') {
         const aDaily = a.payoutFrequency === 'daily' ? 1 : 0;
         const bDaily = b.payoutFrequency === 'daily' ? 1 : 0;
         if (bDaily !== aDaily) return bDaily - aDaily;
-        return (b.dailyIncomeMax || 0) - (a.dailyIncomeMax || 0);
+        return a.name.localeCompare(b.name, 'ru');
       }
       const aFeat = a.featured ? 1 : 0;
       const bFeat = b.featured ? 1 : 0;
@@ -234,11 +227,12 @@
   }
 
   function hasActiveFilters() {
-    const { transport, schedule, city, selfEmployedOnly } = state.filters;
+    const { transport, schedule, city, parcelOnly } = state.filters;
     return (
       transport !== 'all' ||
       schedule !== 'all' ||
-      selfEmployedOnly ||
+      state.filters.sort !== 'featured' ||
+      parcelOnly ||
       (city && city !== (state.site.defaultCity || 'Вся Россия'))
     );
   }
@@ -287,7 +281,7 @@
                 <span class="monogram" aria-hidden="true">${escapeHtml(partner.monogram || partner.name.slice(0, 2))}</span>
                 <h3 class="card-title">${escapeHtml(partner.name)}</h3>
               </div>
-              <span class="card-badge">${escapeHtml(partner.badge || 'Актуально')}</span>
+              <span class="card-badge">${escapeHtml(partner.badge || 'Доставка')}</span>
             </div>
 
             <div class="card-offer-block">
@@ -296,7 +290,7 @@
             </div>
 
             <div class="card-tags">
-              <span class="tag tag-payout">Выплаты: ${escapeHtml(partner.payout)}</span>
+              ${partner.payoutFrequency && partner.payoutFrequency !== 'unknown' ? `<span class="tag tag-payout">Выплаты: ${escapeHtml(partner.payout)}</span>` : ''}
               ${transportTags}
               ${employmentTag ? `<span class="tag">${escapeHtml(employmentTag)}</span>` : ''}
             </div>
@@ -306,7 +300,7 @@
             </ul>
 
             <div class="card-req">
-              <strong>Требования:</strong> ${escapeHtml(partner.requirements)}
+              <strong>Условия:</strong> ${escapeHtml(partner.requirements)}
             </div>
 
             ${renderPartnerCta(partner)}
@@ -337,7 +331,6 @@
             <td>${escapeHtml(partner.bonus)}</td>
             <td>${escapeHtml(partner.payout)}</td>
             <td>${escapeHtml(transportText)}</td>
-            <td>${escapeHtml(partner.medBook || 'По условиям')}</td>
             <td>
               ${renderPartnerCta(partner, true)}
             </td>
@@ -348,32 +341,28 @@
   }
 
   function updateCalculator() {
-    const rate = CALC_RATES[state.calc.transport] || CALC_RATES.bike;
+    const rate = els.calcRate?.valueAsNumber;
+    const valid = Number.isFinite(rate) && rate >= 0 && rate <= 100000;
     const weekly = rate * state.calc.hours * state.calc.days;
     const monthly = weekly * 4.33;
 
     if (els.calcHoursVal) els.calcHoursVal.textContent = `${state.calc.hours} ч`;
     if (els.calcDaysVal) els.calcDaysVal.textContent = `${state.calc.days} дн`;
-    if (els.calcWeekly) els.calcWeekly.textContent = `до ${formatRub(weekly)}`;
-    if (els.calcMonthly) els.calcMonthly.textContent = `до ${formatRub(monthly)}`;
+    if (els.calcWeekly) els.calcWeekly.textContent = valid ? formatRub(weekly) : '—';
+    if (els.calcMonthly) els.calcMonthly.textContent = valid ? formatRub(monthly) : '—';
   }
 
   function resetAllFilters() {
     state.filters.transport = 'all';
     state.filters.schedule = 'all';
-    state.filters.selfEmployedOnly = false;
+    state.filters.parcelOnly = false;
     state.filters.sort = 'featured';
     state.filters.city = state.site.defaultCity || 'Вся Россия';
 
-    document.querySelectorAll('[data-filter="transport"]').forEach((btn) => {
-      btn.classList.toggle('is-active', btn.dataset.value === 'all');
-    });
-    document.querySelectorAll('[data-filter="schedule"]').forEach((btn) => {
-      btn.classList.toggle('is-active', btn.dataset.value === 'all');
-    });
+    syncFilterButtons();
     if (els.cityFilter) els.cityFilter.value = state.filters.city;
     if (els.sortSelect) els.sortSelect.value = 'featured';
-    if (els.selfEmployedToggle) els.selfEmployedToggle.checked = false;
+    if (els.parcelToggle) els.parcelToggle.checked = false;
 
     renderPartners();
   }
@@ -396,19 +385,65 @@
     }
   }
 
-  function setupEvents() {
-    document.querySelectorAll('[data-filter]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const group = btn.dataset.filter;
-        const val = btn.dataset.value;
-        state.filters[group] = val;
-        document.querySelectorAll(`[data-filter="${group}"]`).forEach((el) => {
-          el.classList.toggle('is-active', el === btn);
-        });
-        renderPartners();
-        trackGoal('filter_change', { group, value: val });
-      });
+  function syncFilterButtons() {
+    document.querySelectorAll('[data-filter]').forEach((button) => {
+      const selected = state.filters[button.dataset.filter] === button.dataset.value;
+      button.classList.toggle('is-active', selected);
+      button.setAttribute('aria-pressed', String(selected));
     });
+    document.querySelectorAll('[data-calc-transport]').forEach((button) => {
+      const selected = state.calc.transport === button.dataset.calcTransport;
+      button.classList.toggle('is-active', selected);
+      button.setAttribute('aria-pressed', String(selected));
+    });
+  }
+
+  function goToCatalog() {
+    const target = document.querySelector('#catalog .section-title');
+    if (!target) return;
+    target.setAttribute('tabindex', '-1');
+    target.focus({preventScroll: true});
+    document.getElementById('catalog').scrollIntoView({
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+    });
+  }
+
+  function selectFilter(group, val) {
+    if (!['transport', 'schedule'].includes(group)) return;
+    state.filters[group] = val;
+    syncFilterButtons();
+    renderPartners();
+    trackGoal('filter_change', {group, value: val});
+  }
+
+  function renderQuickPaths() {
+    const box = document.getElementById('hero-quick-paths');
+    if (!box || state.partners.length === 0) return;
+    const modes = [
+      ['foot','Пешком', '<path d="M12 5h.01M7 21l3-6 2 2 1 4m-2-12 2 3 4 1M9 10l-2 4-2 1m5-5 1-2"/><circle cx="12" cy="5" r="1.5"/>'],
+      ['bike','На велосипеде', '<circle cx="6" cy="17" r="4"/><circle cx="18" cy="17" r="4"/><path d="m6 17 4-8 4 8H6m8 0 3-9h-3M8 9h4"/>'],
+      ['auto','На авто', '<path d="m5 11 2-5h10l2 5M3 16v-3a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v3H3m2 0v3m14-3v3M7 14h.01M17 14h.01"/>']
+    ];
+    box.innerHTML = modes.map(([key,label,icon]) =>
+      `<button type="button" class="quick-path" data-quick-transport="${key}">
+        <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${icon}</svg>
+        <span>${label}</span>
+      </button>`).join('');
+    box.hidden = false;
+    box.addEventListener('click', (event) => {
+      const button = event.target.closest('[data-quick-transport]');
+      if (!button) return;
+      selectFilter('transport', button.dataset.quickTransport);
+      goToCatalog();
+    });
+  }
+
+  function setupEvents() {
+    document.querySelectorAll('[data-filter]').forEach((button) => {
+      button.addEventListener('click', () => selectFilter(button.dataset.filter, button.dataset.value));
+    });
+    syncFilterButtons();
+    if (els.calcRate) els.calcRate.addEventListener('input', updateCalculator);
 
     if (els.cityFilter) {
       els.cityFilter.addEventListener('change', (e) => {
@@ -425,9 +460,9 @@
       });
     }
 
-    if (els.selfEmployedToggle) {
-      els.selfEmployedToggle.addEventListener('change', (e) => {
-        state.filters.selfEmployedOnly = Boolean(e.target.checked);
+    if (els.parcelToggle) {
+      els.parcelToggle.addEventListener('change', (e) => {
+        state.filters.parcelOnly = Boolean(e.target.checked);
         renderPartners();
       });
     }
@@ -439,9 +474,7 @@
     document.querySelectorAll('[data-calc-transport]').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.calc.transport = btn.dataset.calcTransport;
-        document.querySelectorAll('[data-calc-transport]').forEach((el) => {
-          el.classList.toggle('is-active', el === btn);
-        });
+        syncFilterButtons();
         updateCalculator();
       });
     });
@@ -462,13 +495,9 @@
 
     if (els.calcApplyBtn) {
       els.calcApplyBtn.addEventListener('click', () => {
-        state.filters.transport = state.calc.transport;
-        document.querySelectorAll('[data-filter="transport"]').forEach((el) => {
-          el.classList.toggle('is-active', el.dataset.value === state.calc.transport);
-        });
-        renderPartners();
+        selectFilter('transport', state.calc.transport);
         trackGoal('calculator_apply', { transport: state.calc.transport });
-        document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth' });
+        goToCatalog();
       });
     }
 
@@ -551,6 +580,20 @@
     items.forEach((el) => observer.observe(el));
   }
 
+  function setupMobileShortcut() {
+    const bar = document.querySelector('.mobile-sticky-bar');
+    if (!bar || !('IntersectionObserver' in window)) return;
+    const visible = new Set();
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.intersectionRatio >= 0.4) visible.add(entry.target);
+        else visible.delete(entry.target);
+      });
+      bar.hidden = visible.size > 0;
+    }, {threshold: [0, 0.4]});
+    document.querySelectorAll('.hero-cta-row, .filters-panel').forEach((el) => observer.observe(el));
+  }
+
   function registerServiceWorker() {
     if ('serviceWorker' in navigator && window.location.protocol !== 'file:') {
       navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {
@@ -562,6 +605,7 @@
   async function init() {
     setupEvents();
     setupRevealAnimations();
+    setupMobileShortcut();
     updateCalculator();
     registerServiceWorker();
 
@@ -577,6 +621,7 @@
       initYandexMetrika(state.site.yandexMetrikaId);
       renderPartners();
       renderComparisonTable();
+      renderQuickPaths();
     } catch (err) {
       if (els.resultsCount) {
         els.resultsCount.textContent = 'Не удалось загрузить данные';

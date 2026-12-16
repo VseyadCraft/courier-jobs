@@ -3,30 +3,29 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>КурьерСтарт — Работа курьером с бонусом до 40 000 ₽</title>
-  <meta name="description" content="Сравните 11 сервисов доставки: Магнит, Яндекс Еда и Лавка, Купер, Самокат, Ozon, WB, ВкусВилл, X5. Пеший, вело и авто формат. Выберите условия за 1 минуту." />
-  <meta name="keywords" content="работа курьером, курьер яндекс еда, курьер магнит, курьер купер, курьер самокат, самозанятый курьер, доставка вакансии" />
+  <title>Работа курьером: сравнить 11 сервисов доставки | КурьерСтарт</title>
+  <meta name="description" content="Сравните графики и выплаты в 11 сервисах доставки. Подберите работу курьером пешком, на велосипеде или на машине и рассчитайте доход по своей ставке." />
 
   <!-- Open Graph & Telegram / WhatsApp Preview -->
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ru_RU" />
   <meta property="og:site_name" content="КурьерСтарт" />
-  <meta property="og:title" content="Работа курьером с бонусом до 40 000 ₽ — выбери сервис за 1 минуту" />
-  <meta property="og:description" content="11 сервисов доставки в одном окне: доход, бонусы, выплаты и требования. Фильтры по транспорту, графику и городу." />
+  <meta property="og:title" content="КурьерСтарт · Работа курьером под ваш график" />
+  <meta property="og:description" content="Сравните 11 сервисов доставки по городу, транспорту и графику. Рассчитайте доход по своей ставке." />
   <meta property="og:url" content="https://vseyadcraft.github.io/courier-jobs/" />
-  <meta property="og:image" content="https://vseyadcraft.github.io/courier-jobs/og-preview.png" />
+  <meta property="og:image" content="https://vseyadcraft.github.io/courier-jobs/og-preview.png?v=3" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="КурьерСтарт — Работа курьером с бонусом до 40 000 ₽" />
-  <meta name="twitter:description" content="Сравните 11 сервисов доставки: доход, бонусы, выплаты, транспорт и график." />
-  <meta name="twitter:image" content="https://vseyadcraft.github.io/courier-jobs/og-preview.png" />
+  <meta name="twitter:title" content="КурьерСтарт · Работа курьером под ваш график" />
+  <meta name="twitter:description" content="Сравните 11 сервисов доставки по городу, транспорту и графику. Рассчитайте доход по своей ставке." />
+  <meta name="twitter:image" content="https://vseyadcraft.github.io/courier-jobs/og-preview.png?v=3" />
 
   <link rel="canonical" href="https://vseyadcraft.github.io/courier-jobs/" />
 
   <!-- PWA & Safari iOS Support -->
-  <meta name="theme-color" content="#09090b" />
+  <meta name="theme-color" content="#2245df" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -36,12 +35,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png" />
   <link rel="manifest" href="./manifest.json" />
 
-  <!-- Typography -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
-
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./styles.css?v=3" />
   <style>[data-telegram-entry][hidden] { display: none !important; }</style>
 </head>
 <body>
@@ -53,13 +47,13 @@
       <a class="brand" href="#top" aria-label="КурьерСтарт — наверх">
         <span class="brand-icon" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-            <path d="M4 16L10 10L10 16L19 7" stroke="#34D399" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M13 7H19V13" stroke="#6EE7B7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M4 16L10 10L10 16L19 7" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M13 7H19V13" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </span>
         <span class="brand-text">
           <strong id="brand-name">КурьерСтарт</strong>
-          <small id="brand-tagline">Подбор работы курьером</small>
+          <small id="brand-tagline">Сервисы доставки</small>
         </span>
       </a>
 
@@ -67,12 +61,12 @@
         <a href="#catalog">Сервисы</a>
         <a href="#calculator">Калькулятор</a>
         <a href="#compare">Сравнение</a>
-        <a href="#faq">FAQ</a>
+        <a href="#faq">Вопросы</a>
         <a href="#help" data-telegram-entry hidden>Помощь</a>
       </nav>
 
       <div class="header-actions">
-        <button type="button" class="btn btn-ghost btn-sm" id="install-pwa-header">
+        <button type="button" class="btn btn-ghost btn-sm" id="install-pwa-header" aria-label="На экран «Домой»: инструкция">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M12 3V15M12 15L7 10M12 15L17 10M5 19H19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
@@ -88,43 +82,45 @@
       <div class="container hero-inner">
         <div class="hero-badge reveal">
           <span class="pulse-dot" aria-hidden="true"></span>
-          <span>Актуальная подборка сервисов · РФ</span>
+          <span>11 сервисов доставки</span>
         </div>
 
         <h1 class="hero-title reveal">
-          Работа курьером с бонусом <span class="gradient-text">до 40 000 ₽</span> — выбери сервис за 1 минуту
+          Работа курьером <span class="gradient-text">под ваш график</span>
         </h1>
 
         <p class="hero-subtitle reveal">
-          Сравните условия в Магните, Яндекс Еде и Лавке, Купере, Самокате, Ozon, WB, ВкусВилле и X5. Пешком, на велосипеде или авто — без опыта и со свободным графиком.
+          Выберите город и транспорт, сравните условия и перейдите на сайт сервиса. Без регистрации в каталоге.
         </p>
 
         <div class="hero-cta-row reveal">
           <a href="#catalog" class="btn btn-primary btn-lg">
-            <span>Выбрать сервис</span>
+            <span>Подобрать сервис</span>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </a>
-          <a href="#calculator" class="btn btn-secondary btn-lg">Калькулятор дохода</a>
+          <a href="#calculator" class="btn btn-secondary btn-lg">Рассчитать доход</a>
         </div>
 
-        <div class="trust-grid reveal" aria-label="Ключевые преимущества">
+        <div id="hero-quick-paths" class="quick-paths" hidden></div>
+
+        <div class="trust-grid reveal" aria-label="Возможности каталога">
           <div class="trust-item">
-            <strong>11 сервисов</strong>
-            <span>Доставка еды, продуктов и посылок</span>
+            <strong>Без машины</strong>
+            <span>Пешие и веломаршруты</span>
           </div>
           <div class="trust-item">
-            <strong>до 40 000 ₽</strong>
-            <span>Реферальные бонусы и цели за заказы</span>
+            <strong>В свободное время</strong>
+            <span>Подработка и отдельные заказы</span>
           </div>
           <div class="trust-item">
-            <strong>Старт за 1 день</strong>
-            <span>Онлайн-оформление через самозанятость</span>
+            <strong>В своём городе</strong>
+            <span>Поиск по городам и графику</span>
           </div>
           <div class="trust-item">
-            <strong>Выплаты гибко</strong>
-            <span>Ежедневно или каждую неделю на карту</span>
+            <strong>Без анкеты</strong>
+            <span>Сравнение без номера телефона</span>
           </div>
         </div>
       </div>
@@ -135,10 +131,10 @@
       <div class="container">
         <div class="section-head reveal">
           <div>
-            <span class="section-eyebrow">Каталог предложений</span>
-            <h2 class="section-title">Подберите сервис под ваши условия</h2>
+            <span class="section-eyebrow">Каталог</span>
+            <h2 class="section-title">Где работать курьером?</h2>
           </div>
-          <p class="section-desc">Фильтруйте по транспорту, графику и городу. Если ссылки на анкету нет, можно перейти на сайт сервиса.</p>
+          <p class="section-desc">Выберите, как и когда хотите доставлять. Набор в вашем районе и актуальные условия уточните на сайте сервиса.</p>
         </div>
 
         <div class="filters-panel glass-panel reveal" aria-label="Фильтры вакансий">
@@ -147,8 +143,8 @@
               <span class="filter-label">Транспорт</span>
               <div class="pill-group" role="group" aria-label="Тип транспорта">
                 <button type="button" class="pill is-active" data-filter="transport" data-value="all">Все</button>
-                <button type="button" class="pill" data-filter="transport" data-value="foot">Пеший</button>
-                <button type="button" class="pill" data-filter="transport" data-value="bike">Вело / Электро</button>
+                <button type="button" class="pill" data-filter="transport" data-value="foot">Пешком</button>
+                <button type="button" class="pill" data-filter="transport" data-value="bike">Велосипед</button>
                 <button type="button" class="pill" data-filter="transport" data-value="auto">Авто</button>
               </div>
             </div>
@@ -175,16 +171,16 @@
             <div class="filter-select-wrap">
               <label for="sort-select" class="filter-label">Сортировка</label>
               <select id="sort-select" class="select-control">
-                <option value="featured">Рекомендуемые</option>
-                <option value="income_desc">Макс. доход в день</option>
-                <option value="daily_first">Сначала ежедневные выплаты</option>
+                <option value="featured">По умолчанию</option>
+                <option value="name_asc">По названию</option>
+                <option value="daily_first">Сначала с ежедневными выплатами</option>
               </select>
             </div>
 
             <div class="filter-toggles">
               <label class="toggle-chip">
-                <input type="checkbox" id="self-employed-toggle" />
-                <span>Только самозанятость</span>
+                <input type="checkbox" id="parcel-toggle" />
+                <span>Доставка посылок</span>
               </label>
             </div>
           </div>
@@ -197,7 +193,11 @@
 
         <noscript>
           <div class="glass-panel empty-state">
-            Для отображения и фильтрации карточек сервисов включите JavaScript в настройках браузера.
+            Включите JavaScript для фильтров и калькулятора. Или откройте сайт напрямую:
+            <a href="https://couriers.magnit.ru/">Магнит</a>,
+            <a href="https://kuper.ru/rabota">Купер</a>,
+            <a href="https://courier.wb.ru/">WB Курьер</a>,
+            <a href="https://dostavista.ru/couriers">Достависта</a>.
           </div>
         </noscript>
 
@@ -216,19 +216,24 @@
         <div class="calc-card glass-panel reveal">
           <div class="calc-info">
             <span class="section-eyebrow">Калькулятор дохода</span>
-            <h2 class="section-title">Оцените примерный заработок</h2>
+            <h2 class="section-title">Сколько выйдет за месяц?</h2>
             <p class="section-desc">
-              Выберите комфортный темп. Ориентир рассчитан по средним верхним показателям рынка — итоговый доход зависит от города, спроса и коэффициентов.
+              Введите ставку из предложения и задайте график. Если платят за заказ, разделите доход за смену на число отработанных часов.
             </p>
 
             <div class="calc-controls">
               <div class="calc-field">
-                <span class="filter-label">Способ передвижения</span>
+                <span class="filter-label">Транспорт</span>
                 <div class="pill-group" role="group" aria-label="Транспорт в калькуляторе">
-                  <button type="button" class="pill" data-calc-transport="foot">Пеший</button>
-                  <button type="button" class="pill is-active" data-calc-transport="bike">Вело / Электро</button>
+                  <button type="button" class="pill" data-calc-transport="foot">Пешком</button>
+                  <button type="button" class="pill is-active" data-calc-transport="bike">Велосипед</button>
                   <button type="button" class="pill" data-calc-transport="auto">Авто</button>
                 </div>
+              </div>
+
+              <div class="calc-field">
+                <label for="calc-rate" class="filter-label">Ставка, ₽ в час</label>
+                <input id="calc-rate" class="select-control" type="number" min="0" max="100000" step="1" inputmode="numeric" placeholder="Например, 350" aria-describedby="calc-rate-note" />
               </div>
 
               <div class="calc-field">
@@ -251,18 +256,18 @@
 
           <div class="calc-result">
             <div class="calc-stat">
-              <span class="calc-stat-label">В неделю (до)</span>
-              <strong class="calc-stat-value" id="calc-weekly">до 26 000 ₽</strong>
+              <span class="calc-stat-label">За неделю</span>
+              <strong class="calc-stat-value" id="calc-weekly">—</strong>
             </div>
             <div class="calc-stat calc-stat-main">
-              <span class="calc-stat-label">В месяц (до)</span>
-              <strong class="calc-stat-value gradient-text" id="calc-monthly">до 112 000 ₽</strong>
+              <span class="calc-stat-label">За месяц</span>
+              <strong class="calc-stat-value gradient-text" id="calc-monthly" aria-live="polite">—</strong>
             </div>
-            <p class="calc-note">
-              Расчёт ориентировочный (без учёта расходов на транспорт и налога НПД 4–6%). При старте самозанятости государство даёт налоговый вычет 10 000 ₽.
+            <p class="calc-note" id="calc-rate-note">
+              До налогов и расходов на транспорт. В расчёте за месяц 4,33 недели. Фактический доход зависит от числа заказов и тарифа.
             </p>
             <button type="button" class="btn btn-primary btn-block" id="calc-apply-btn">
-              Показать сервисы для этого формата
+              Показать сервисы
             </button>
           </div>
         </div>
@@ -274,28 +279,28 @@
       <div class="container">
         <div class="section-head reveal">
           <div>
-            <span class="section-eyebrow">Старт за 3 шага</span>
-            <h2 class="section-title">Как начать работать курьером</h2>
+            <span class="section-eyebrow">Три шага</span>
+            <h2 class="section-title">Как откликнуться</h2>
           </div>
         </div>
 
         <div class="steps-grid">
           <article class="step-card glass-panel reveal">
             <div class="step-num">01</div>
-            <h3>Выберите сервис</h3>
-            <p>Сравните ставки, бонусы и график в каталоге. Перейдите по ссылке на анкету или найдите вакансии на сайте сервиса.</p>
+            <h3>Найдите свой формат</h3>
+            <p>Отметьте транспорт и график. Например, выберите «Пешком» и «Подработка», если хотите брать заказы после учёбы.</p>
           </article>
 
           <article class="step-card glass-panel reveal">
             <div class="step-num">02</div>
-            <h3>Заполните анкету</h3>
-            <p>Укажите город, способ доставки и контакты. Самозанятость можно подключить за 10–15 минут в приложении ФНС «Мой налог».</p>
+            <h3>Сравните условия</h3>
+            <p>Посмотрите, откуда забирать заказы и как часто платят. Прикиньте, сколько останется после аренды велосипеда или затрат на бензин.</p>
           </article>
 
           <article class="step-card glass-panel reveal">
             <div class="step-num">03</div>
-            <h3>Выходите на заказы</h3>
-            <p>Пройдите короткий инструктаж, получите термосумку (где требуется) и начните выполнять заказы для получения дохода и бонусов.</p>
+            <h3>Перейдите в сервис</h3>
+            <p>Откройте сайт сервиса. Уточните требования и тариф для вашего района. Если всё подходит, заполните анкету там.</p>
           </article>
         </div>
       </div>
@@ -306,29 +311,28 @@
       <div class="container">
         <div class="section-head reveal">
           <div>
-            <span class="section-eyebrow">Сводная таблица</span>
-            <h2 class="section-title">Сравнение условий сервисов</h2>
+            <span class="section-eyebrow">Сравнение</span>
+            <h2 class="section-title">Заказы, маршруты и выплаты</h2>
           </div>
-          <p class="section-desc">Прокручивайте таблицу по горизонтали на смартфоне, чтобы сравнить доход, выплаты и медкнижку.</p>
+          <p class="section-desc">На телефоне листайте таблицу вбок. Срок выплаты может зависеть от формы сотрудничества.</p>
         </div>
 
         <div class="table-card glass-panel reveal">
-          <div class="table-wrap">
+          <div class="table-wrap" role="region" aria-label="Сравнение сервисов" tabindex="0">
             <table class="compare-table">
               <thead>
                 <tr>
-                  <th>Сервис</th>
-                  <th>Доход (ориентир)</th>
-                  <th>Бонус / особенность</th>
-                  <th>Выплаты</th>
-                  <th>Транспорт</th>
-                  <th>Медкнижка</th>
-                  <th>Переход</th>
+                  <th scope="col">Сервис</th>
+                  <th scope="col">Заказы</th>
+                  <th scope="col">Маршрут</th>
+                  <th scope="col">Выплаты</th>
+                  <th scope="col">Транспорт</th>
+                  <th scope="col">Сайт</th>
                 </tr>
               </thead>
               <tbody id="compare-tbody">
                 <tr>
-                  <td colspan="7" class="table-loading">Загрузка таблицы сравнения…</td>
+                  <td colspan="6" class="table-loading">Загрузка таблицы сравнения…</td>
                 </tr>
               </tbody>
             </table>
@@ -343,50 +347,50 @@
         <div class="section-head reveal">
           <div>
             <span class="section-eyebrow">Частые вопросы</span>
-            <h2 class="section-title">FAQ для новых курьеров</h2>
+            <h2 class="section-title">Перед первым заказом</h2>
           </div>
         </div>
 
         <div class="faq-list">
           <details class="faq-item glass-panel reveal" open>
-            <summary>Как работает самозанятость (НПД) и какие налоги?</summary>
+            <summary>Можно начать без своего автомобиля?</summary>
             <div class="faq-body">
-              <p>Самозанятость оформляется бесплатно за 10–15 минут через официальное приложение ФНС «Мой налог» по паспорту и ИНН. Налог составляет 4% при оплате от физлиц и 6% от компаний. Новым самозанятым начисляется бонус-вычет 10 000 ₽, снижающий ставку на старте. Многие сервисы (например, Яндекс Доставка) удерживают и перечисляют налог автоматически.</p>
+              <p>Да. Выберите «Пешком» или «Велосипед» в каталоге. Если планируете арендовать велосипед, уточните стоимость аренды и залога до первой смены.</p>
             </div>
           </details>
 
           <details class="faq-item glass-panel reveal">
-            <summary>Как быстро и куда приходят выплаты?</summary>
+            <summary>Чем свободный график отличается от смен?</summary>
             <div class="faq-body">
-              <p>Деньги переводятся на вашу банковскую карту. В Яндекс Еде, Лавке, ВкусВилле и Dostavista доступны ежедневные выплаты, а в Магнит Доставке, Купере, Самокате, Ozon и WB — как правило, раз в неделю (или чаще по условиям партнёра).</p>
+              <p>При свободном графике вы сами выбираете, когда брать заказы. На смену записываются заранее на определённые часы. Уточните, есть ли минимальная длительность и как отменить запись.</p>
             </div>
           </details>
 
           <details class="faq-item glass-panel reveal">
-            <summary>Нужен ли опыт работы курьером?</summary>
+            <summary>Как узнать, сколько останется на руки?</summary>
             <div class="faq-body">
-              <p>Нет, опыт не требуется. Перед первым выходом на линию вы проходите быстрое онлайн-обучение и инструктаж, а приложение само строит маршрут от магазина или ресторана до клиента.</p>
+              <p>Возьмите в расчёт всё время на линии, включая ожидание. Вычтите налоги, комиссии, аренду и топливо. Так проще сравнить два предложения с разной оплатой.</p>
             </div>
           </details>
 
           <details class="faq-item glass-panel reveal">
-            <summary>С какого возраста можно устроиться?</summary>
+            <summary>Когда придут деньги за первый заказ?</summary>
             <div class="faq-body">
-              <p>Большинство сервисов (Магнит, Яндекс, Купер, Ozon, WB, X5) сотрудничают строго с 18 лет. В отдельных регионах и партнёрских программах (например, Самокат) иногда доступен старт с 16 лет с письменного согласия родителей.</p>
+              <p>Периодичность выплат указана в карточках. Перед выходом уточните у партнёра дату первого перевода, условия вывода и график выплат в выходные.</p>
             </div>
           </details>
 
           <details class="faq-item glass-panel reveal">
-            <summary>Какие документы нужны и обязательна ли медкнижка?</summary>
+            <summary>Где посмотреть требования и подать заявку?</summary>
             <div class="faq-body">
-              <p>Базовый набор: паспорт РФ (или документы гражданина ЕАЭС с разрешением на работу/пребывание), ИНН, СНИЛС и смартфон. Медицинская книжка обязательна для доставки продуктов питания (Магнит, Еда, Лавка, Купер, Самокат, ВкусВилл, X5, Ozon Fresh). Для посылок без еды (Wildberries, Яндекс Доставка, Dostavista) медкнижка обычно не нужна.</p>
+              <p>Откройте сайт сервиса из карточки, выберите город и проверьте условия сотрудничества. Заявку вы подаёте напрямую сервису или его партнёру. КурьерСтарт не собирает анкеты.</p>
             </div>
           </details>
 
           <details class="faq-item glass-panel reveal">
-            <summary>Как начисляется бонус до 40 000 ₽ (например, в Магните)?</summary>
+            <summary>Что делать, если моего города нет в списке?</summary>
             <div class="faq-body">
-              <p>Крупные бонусы выплачиваются при регистрации нового участника строго по пригласительной ссылке и выполнении целевого числа заказов в установленный срок (в Магнит Доставке — в 3 этапа: за 30, 50 и 70 заказов в первые 30 дней; максимальная ставка зависит от города). Всегда проверяйте актуальные условия оферты для своего города перед регистрацией.</p>
+              <p>Выберите «Другой город» и проверьте свой населённый пункт на сайте сервиса. В каталоге нет данных о свободных местах в реальном времени.</p>
             </div>
           </details>
         </div>
@@ -399,9 +403,9 @@
         <div class="help-banner glass-panel reveal">
           <div class="help-content">
             <span class="section-eyebrow">Персональная поддержка</span>
-            <h2 class="section-title">Помогу с регистрацией</h2>
+            <h2 class="section-title">Есть вопрос о каталоге?</h2>
             <p class="section-desc">
-              Не знаете, какой сервис выбрать для своего города, как оформить самозанятость или как не потерять реферальный бонус при регистрации? Напишите в Telegram — подскажем актуальный вариант.
+              Напишите, в каком городе хотите работать и на чём планируете доставлять. Не отправляйте личные документы.
             </p>
           </div>
           <div class="help-action">
@@ -423,27 +427,27 @@
       <div class="footer-top">
         <div class="footer-brand">
           <strong>КурьерСтарт</strong>
-          <span>Информационный каталог предложений для курьеров</span>
+          <span>Независимый каталог сервисов доставки</span>
         </div>
         <button type="button" class="btn btn-secondary btn-sm" id="install-pwa-footer">
-          Добавить приложение на iPhone / Android
+          Добавить на экран «Домой»
         </button>
       </div>
 
       <p class="footer-disclaimer">
-        Сайт не является официальным представителем компаний, условия уточняйте у сервисов. Все указанные суммы дохода и бонусов носят ориентировочный характер («до …»), зависят от города, графика, способа передвижения и актуальной оферты конкретного партнёра. Упоминания сервисов используются исключительно в информационных целях.
+        КурьерСтарт не нанимает курьеров и не представляет сервисы доставки. Доступность заказов, тарифы и требования зависят от города и партнёра. Проверьте условия на его сайте до подачи заявки.
       </p>
 
       <div class="footer-bottom">
-        <span>Обновлено: <time id="last-updated" datetime="2026-12-11">11.12.2026</time></span>
-        <span>PWA · Работает офлайн</span>
+        <span>Обновлено: <time id="last-updated" datetime="2026-12-16">16.12.2026</time></span>
+        <span>Для перехода на сайт сервиса нужен интернет</span>
       </div>
     </div>
   </footer>
 
   <!-- Sticky Mobile CTA Bar -->
   <div class="mobile-sticky-bar" aria-label="Быстрые действия">
-    <a href="#catalog" class="btn btn-primary btn-sm sticky-btn-main">Выбрать сервис</a>
+    <a href="#catalog" class="btn btn-primary btn-sm sticky-btn-main">Подобрать сервис</a>
     <a target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm sticky-btn-tg" data-telegram-link="true" data-telegram-entry hidden>Telegram</a>
   </div>
 
@@ -455,32 +459,28 @@
         <button type="button" class="modal-close" data-close-modal="pwa-modal" aria-label="Закрыть">✕</button>
       </div>
       <p class="modal-lead">
-        Откройте каталог в одно касание без браузерной строки — приложение работает полноэкранно и доступно даже без интернета.
+        Сохраните каталог на телефоне, чтобы вернуться к подбору в одно касание.
       </p>
 
       <div id="native-install-wrap" hidden>
         <button type="button" id="native-install-btn" class="btn btn-primary btn-block">
-          Установить приложение сейчас
+          Установить приложение
         </button>
       </div>
 
       <ol class="install-steps">
         <li>
-          <strong>1. Откройте сайт в Safari на iPhone</strong>
-          <span>Если вы перешли из Telegram, нажмите на значок компаса (Safari) в правом нижнем углу экрана.</span>
+          <strong>iPhone · Safari</strong>
+          <span>Откройте сайт в Safari и нажмите «Поделиться». Выберите «На экран Домой», затем «Добавить».</span>
         </li>
         <li>
-          <strong>2. Нажмите «Поделиться»</strong>
-          <span>Иконка квадрата со стрелкой вверх на нижней панели Safari.</span>
-        </li>
-        <li>
-          <strong>3. Выберите «На экран Домой» → «Добавить»</strong>
-          <span>На рабочем столе появится иконка <b>КурьерСтарт</b>.</span>
+          <strong>Android · Chrome</strong>
+          <span>Откройте меню ⋮ и нажмите «Добавить на главный экран» или «Установить приложение». Подтвердите действие.</span>
         </li>
       </ol>
     </div>
   </dialog>
 
-  <script src="./app.js" defer></script>
+  <script src="./app.js?v=3" defer></script>
 </body>
 </html>
